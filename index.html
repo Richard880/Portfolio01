@@ -904,4 +904,1067 @@
 
     .footer-links {
       display: flex;
-   
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease,transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        min-height: auto;
+      }
+
+      .hero-copy { max-width: 700px; }
+
+      .code-window {
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .about-grid { gap: 30px; }
+
+      .contact-box { grid-template-columns: 1fr; }
+
+      .contact-box .btn { justify-self: start; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 32px); }
+
+      .section { padding: 70px 0; }
+
+      .nav { min-height: 68px; }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 22px 24px;
+        background: #0a1628;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 8px;
+      }
+
+      .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .hero {
+        padding-top: 65px;
+        padding-bottom: 65px;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem,13vw,4.4rem);
+      }
+
+      .hero-description { font-size: .96rem; }
+
+      .hero-meta { gap: 20px; }
+
+      .tech-strip-inner {
+        justify-content: flex-start;
+      }
+
+      .services-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual { min-height: 210px; }
+
+      .contact-box {
+        padding: 28px 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================================
+       NAVIGATION
+  ======================================= -->
+
+  <header class="header">
+    <div class="container nav">
+
+      <a href="#home" class="brand" aria-label="RF Technologies Home">
+        <img
+          src="/rf-logo.png"
+          alt="RF Technologies Logo"
+          class="brand-logo"
+        />
+
+        <span>
+          RF TECHNOLOGIES
+          <small>Ideas into impact</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================
+         HERO
+    ======================================= -->
+
+    <section class="container hero" id="home">
+
+      <div class="hero-copy reveal">
+
+        <div class="availability">
+          <span class="status-dot"></span>
+          Software Engineering & Digital Innovation
+        </div>
+
+        <div class="eyebrow">Richard Fehr · RF Technologies</div>
+
+        <h1>
+          Ideas into
+          <span class="accent">impact.</span>
+          <br />
+          <span class="outline">Built to scale.</span>
+        </h1>
+
+        <p class="hero-description">
+          Creative thinking. Clean engineering.
+
+          I design and develop modern digital experiences,
+          scalable software applications, and practical
+          business systems that solve real-world problems.
+        </p>
+
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work ↗
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            Get In Touch →
+          </a>
+        </div>
+
+        <div class="hero-meta">
+
+          <div>
+            <strong>Software Engineering</strong>
+            <span>Building digital products</span>
+          </div>
+
+          <div>
+            <strong>Kenya</strong>
+            <span>Serving digital opportunities</span>
+          </div>
+
+          <div>
+            <strong>Innovation</strong>
+            <span>Technology with purpose</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CODE VISUAL -->
+
+      <div class="code-window reveal">
+
+        <div class="window-top">
+          <span class="window-dot"></span>
+          <span class="window-dot"></span>
+          <span class="window-dot"></span>
+          <span class="window-title">rf-technologies.js</span>
+        </div>
+
+        <div class="code">
+
+          <div>
+            <span class="line-number">01</span>
+            <span class="purple">const</span>
+            <span class="cyan"> developer</span> =
+            <span class="yellow">"Richard Fehr"</span>;
+          </div>
+
+          <div>
+            <span class="line-number">02</span>
+            <span class="purple">const</span>
+            <span class="cyan"> brand</span> =
+            <span class="yellow">"RF Technologies"</span>;
+          </div>
+
+          <br />
+
+          <div>
+            <span class="line-number">03</span>
+            <span class="purple">const</span>
+            <span class="cyan"> mission</span> = {
+          </div>
+
+          <div>
+            <span class="line-number">04</span>
+            &nbsp;&nbsp;innovation:
+            <span class="green">true</span>,
+          </div>
+
+          <div>
+            <span class="line-number">05</span>
+            &nbsp;&nbsp;integrity:
+            <span class="green">true</span>,
+          </div>
+
+          <div>
+            <span class="line-number">06</span>
+            &nbsp;&nbsp;impact:
+            <span class="green">true</span>
+          </div>
+
+          <div>
+            <span class="line-number">07</span>
+            };
+          </div>
+
+          <br />
+
+          <div>
+            <span class="line-number">08</span>
+            <span class="purple">function</span>
+            <span class="cyan"> buildSolutions</span>() {
+          </div>
+
+          <div>
+            <span class="line-number">09</span>
+            &nbsp;&nbsp;<span class="purple">return</span>
+            <span class="yellow">"Ideas into impact."</span>;
+          </div>
+
+          <div>
+            <span class="line-number">10</span>
+            }
+          </div>
+
+        </div>
+
+        <div class="code-badge">
+          <span>Development status</span>
+          <strong>Building the future ↗</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         TECHNOLOGY STRIP
+    ======================================= -->
+
+    <section class="tech-strip">
+      <div class="container tech-strip-inner">
+        <span>React & JavaScript</span>
+        <span>Node.js</span>
+        <span>Firebase</span>
+        <span>Cloud & DevOps</span>
+        <span>Software Architecture</span>
+      </div>
+    </section>
+
+    <!-- ======================================
+         SERVICES
+    ======================================= -->
+
+    <section class="section container" id="services">
+
+      <div class="section-heading reveal">
+
+        <div class="eyebrow">What I Do</div>
+
+        <h2>
+          Engineering solutions for
+          <span class="accent">real-world challenges.</span>
+        </h2>
+
+        <p>
+          Combining engineering, technology and creative
+          problem-solving to build useful digital products
+          and business solutions.
+        </p>
+
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card reveal">
+          <div class="service-icon">⌘</div>
+          <h3>Web Development</h3>
+          <p>
+            Responsive, modern and scalable websites,
+            web applications and digital platforms
+            built around real user needs.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">⚙</div>
+          <h3>Software Engineering</h3>
+          <p>
+            Custom software development, application
+            architecture, backend systems and
+            reliable engineering solutions.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">▤</div>
+          <h3>Business Systems</h3>
+          <p>
+            POS systems, inventory management,
+            membership platforms, payroll and
+            workflow automation.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">☁</div>
+          <h3>Cloud & DevOps</h3>
+          <p>
+            Cloud infrastructure, application
+            deployment, hosting, integrations
+            and development operations.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">◈</div>
+          <h3>Digital Innovation</h3>
+          <p>
+            Turning ideas into practical digital
+            products through research, design,
+            development and implementation.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">⌕</div>
+          <h3>Digital Visibility</h3>
+          <p>
+            Search engine optimization, online
+            visibility, technical SEO and
+            AI search optimization.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================
+         PROJECTS
+    ======================================= -->
+
+    <section class="section projects" id="projects">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <div class="eyebrow">Selected Work</div>
+
+          <h2>
+            Projects built with
+            <span class="accent">purpose.</span>
+          </h2>
+
+          <p>
+            A selection of digital products and software
+            platforms demonstrating practical engineering,
+            problem-solving and innovation.
+          </p>
+
+        </div>
+
+        <div class="project-grid">
+
+          <!-- WEMPA -->
+
+          <article class="project-card reveal">
+
+            <div class="project-visual">
+
+              <div class="mock-browser">
+                <div class="mock-top">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="mock-content">
+                  <div class="mock-logo">WEMPA</div>
+
+                  <div class="mock-title">
+                    Membership Management System
+                  </div>
+
+                  <div class="mock-copy">
+                    Digital membership administration,
+                    records and organizational management.
+                  </div>
+
+                  <div class="mock-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="project-content">
+
+              <div class="project-topline">
+                <span class="project-category">Web Application</span>
+                <span class="project-status">
+                  <span class="status-dot"></span>
+                  Portfolio Project
+                </span>
+              </div>
+
+              <h3>WEMPA</h3>
+
+              <p>
+                A membership management platform designed
+                to simplify member registration, administration,
+                records management and organizational operations.
+              </p>
+
+              <div class="tags">
+                <span>React</span>
+                <span>Firebase</span>
+                <span>JavaScript</span>
+                <span>Firestore</span>
+              </div>
+
+              <a
+                href="https://www.wempa.com.ng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                Explore Project ↗
+              </a>
+
+            </div>
+          </article>
+
+          <!-- SOKODIGI -->
+
+          <article class="project-card reveal">
+
+            <div class="project-visual purple-bg">
+
+              <div class="mock-browser">
+                <div class="mock-top">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="mock-content">
+                  <div class="mock-logo">SokoDigi</div>
+
+                  <div class="mock-title">
+                    Digital Marketplace Ecosystem
+                  </div>
+
+                  <div class="mock-copy">
+                    Connecting buyers, traders and
+                    digital entrepreneurs.
+                  </div>
+
+                  <div class="mock-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="project-content">
+
+              <div class="project-topline">
+                <span class="project-category">Marketplace</span>
+                <span class="project-status">
+                  <span class="status-dot"></span>
+                  Development
+                </span>
+              </div>
+
+              <h3>SokoDigi</h3>
+
+              <p>
+                A digital marketplace ecosystem connecting
+                buyers, sellers and marketers through
+                commerce, community and business tools.
+              </p>
+
+              <div class="tags">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Firebase</span>
+                <span>E-commerce</span>
+              </div>
+
+              <a
+                href="https://github.com/Richard880"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                View Development ↗
+              </a>
+
+            </div>
+          </article>
+
+          <!-- BUSINESS SYSTEMS -->
+
+          <article class="project-card reveal">
+
+            <div class="project-visual orange-bg">
+
+              <div class="mock-browser">
+                <div class="mock-top">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="mock-content">
+                  <div class="mock-logo">RF SYSTEMS</div>
+
+                  <div class="mock-title">
+                    Business Automation
+                  </div>
+
+                  <div class="mock-copy">
+                    Digital tools for business operations,
+                    management and productivity.
+                  </div>
+
+                  <div class="mock-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="project-content">
+
+              <div class="project-topline">
+                <span class="project-category">Business Technology</span>
+                <span class="project-status">
+                  <span class="status-dot"></span>
+                  Solutions
+                </span>
+              </div>
+
+              <h3>Business Systems</h3>
+
+              <p>
+                Practical digital systems and automation
+                concepts designed to improve business
+                efficiency, record keeping and operations.
+              </p>
+
+              <div class="tags">
+                <span>POS</span>
+                <span>Inventory</span>
+                <span>Automation</span>
+                <span>Management</span>
+              </div>
+
+              <a href="#contact" class="project-link">
+                Discuss a Solution ↗
+              </a>
+
+            </div>
+          </article>
+
+          <!-- GITHUB -->
+
+          <article class="project-card reveal">
+
+            <div class="project-visual purple-bg">
+
+              <div class="mock-browser">
+                <div class="mock-top">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="mock-content">
+                  <div class="mock-logo">RF DEVELOPMENT</div>
+
+                  <div class="mock-title">
+                    Engineering & Innovation
+                  </div>
+
+                  <div class="mock-copy">
+                    Software experiments, development
+                    and practical engineering.
+                  </div>
+
+                  <div class="mock-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="project-content">
+
+              <div class="project-topline">
+                <span class="project-category">Open Source</span>
+                <span class="project-status">
+                  <span class="status-dot"></span>
+                  Development
+                </span>
+              </div>
+
+              <h3>Engineering Portfolio</h3>
+
+              <p>
+                Explore development repositories,
+                software experiments, programming
+                projects and engineering work.
+              </p>
+
+              <div class="tags">
+                <span>GitHub</span>
+                <span>JavaScript</span>
+                <span>React</span>
+                <span>Node.js</span>
+              </div>
+
+              <a
+                href="https://github.com/Richard880"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                Visit GitHub ↗
+              </a>
+
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================
+         ABOUT
+    ======================================= -->
+
+    <section class="section container" id="about">
+
+      <div class="about-grid">
+
+        <div class="about-panel reveal">
+
+          <img
+            src="/rf-logo.png"
+            alt="RF Technologies"
+            class="about-logo"
+          />
+
+          <h3>Richard Fehr</h3>
+
+          <p>Software Engineer & Digital Solutions Developer</p>
+
+          <p style="margin-top:18px;">
+            Building technology with purpose,
+            integrity and a commitment to impact.
+          </p>
+
+        </div>
+
+        <div class="about-copy reveal">
+
+          <div class="eyebrow">About Me</div>
+
+          <h2>
+            Engineering today.
+            <span class="accent">Innovating tomorrow.</span>
+          </h2>
+
+          <p>
+            I am Richard Fehr, a software engineer and
+            digital solutions developer passionate about
+            transforming ideas into functional,
+            scalable and meaningful technology.
+          </p>
+
+          <p style="margin-top:16px;">
+            Through RF Technologies, I focus on developing
+            modern web applications, business systems,
+            software solutions and digital platforms
+            that address practical challenges.
+          </p>
+
+          <p style="margin-top:16px;">
+            My approach combines technical thinking,
+            continuous learning, problem-solving and
+            attention to detail to deliver technology
+            that makes a difference.
+          </p>
+
+          <div class="skills">
+            <span>HTML & CSS</span>
+            <span>JavaScript</span>
+            <span>React</span>
+            <span>Node.js</span>
+            <span>Firebase</span>
+            <span>Firestore</span>
+            <span>Software Architecture</span>
+            <span>Cloud Computing</span>
+            <span>Git & GitHub</span>
+            <span>DevOps</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================
+         CONTACT
+    ======================================= -->
+
+    <section class="section container" id="contact">
+
+      <div class="contact-box reveal">
+
+        <div>
+
+          <div class="eyebrow">Let's Connect</div>
+
+          <h2>
+            Have an idea?
+            <span class="accent">Let's build it.</span>
+          </h2>
+
+          <p>
+            Whether you need a website, a custom software
+            application, a business system or technical
+            collaboration, let's discuss how technology
+            can help you achieve your goals.
+          </p>
+
+          <div class="contact-details">
+
+            <a
+              href="https://github.com/Richard880"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+
+            <!-- Replace with your real email -->
+            <a href="mailto:YOUR_EMAIL@example.com">
+              Email Me ↗
+            </a>
+
+            <!-- Replace with your WhatsApp number -->
+            <a
+              href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <a href="mailto:YOUR_EMAIL@example.com"
+           class="btn btn-primary">
+          Start a Conversation ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================
+       FOOTER
+  ======================================= -->
+
+  <footer class="footer">
+
+    <div class="container footer-inner">
+
+      <div>
+        © <span id="year"></span>
+        <strong>RF Technologies</strong>.
+        All rights reserved.
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a
+          href="https://github.com/Richard880"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- ======================================
+       JAVASCRIPT
+  ======================================= -->
+
+  <script>
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    // Close mobile menu when a link is clicked
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute(
+          "aria-label",
+          "Open navigation menu"
+        );
+
+        menuToggle.textContent = "☰";
+
+      });
+
+    });
+
+    // Dynamic footer year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal animations
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver(
+        (entries, observer) => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -40px 0px"
+        }
+      );
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    }
+
+    // Active navigation highlighting
+
+    const sections = document.querySelectorAll(
+      "main section[id]"
+    );
+
+    const navItems = document.querySelectorAll(
+      ".nav-links a:not(.nav-cta)"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+      const sectionObserver = new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              navItems.forEach(link => {
+
+                link.classList.toggle(
+                  "active",
+                  link.getAttribute("href") === "#" + entry.target.id
+                );
+
+              });
+
+            }
+
+          });
+
+        },
+        {
+          rootMargin: "-25% 0px -65% 0px"
+        }
+      );
+
+      sections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
